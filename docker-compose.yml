@@ -1,0 +1,24 @@
+# Local test stack that mirrors the Railway template (one service + volume).
+# Image pinned by tag AND digest. Never use :latest.
+# Usage: docker compose up -d, then connect your Minecraft client to localhost:25565
+# The command is generated from start-command.txt (the Railway start command).
+name: minecraft-railway
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:2026.12.0@sha256:a24eddcd8030a3d1debf24ab0a569203838481abf77bcf8225c9ee4254b066b1
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        export TYPE="$${SERVER_TYPE:-PAPER}" VERSION="$${MC_VERSION:-26.3}" MEMORY="$${MEMORY:-2G}" USE_AIKAR_FLAGS="$${USE_AIKAR_FLAGS:-true}" MOTD="$${MOTD:-A Minecraft server on Railway}" DIFFICULTY="$${DIFFICULTY:-normal}" MODE="$${MODE:-survival}" MAX_PLAYERS="$${MAX_PLAYERS:-10}" VIEW_DISTANCE="$${VIEW_DISTANCE:-8}" SIMULATION_DISTANCE="$${SIMULATION_DISTANCE:-6}" ONLINE_MODE="$${ONLINE_MODE:-TRUE}" ENABLE_RCON="$${ENABLE_RCON:-true}" ENABLE_AUTOPAUSE="$${ENABLE_AUTOPAUSE:-FALSE}" TZ="$${TZ:-UTC}"; case "$$(echo "$${EULA:-}" | tr a-z A-Z)" in TRUE) ;; *) echo "Set the EULA variable to TRUE to accept the Minecraft EULA (https://aka.ms/MinecraftEULA)."; sleep 60; exit 1;; esac; exec /image/scripts/start
+    ports:
+      - "25565:25565"
+    environment:
+      EULA: "TRUE"
+      RCON_PASSWORD: ${RCON_PASSWORD:-local-test-only}
+    volumes: [mc-data:/data]
+    stop_grace_period: 60s
+    restart: unless-stopped
+
+volumes:
+  mc-data:
