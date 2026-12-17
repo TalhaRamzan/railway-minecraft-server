@@ -17,3 +17,4 @@ Railway source project:
 Template (draft eycvVS):
 - Only input: `EULA` (required, with description). Deploy test with EULA=TRUE: SUCCESS, Paper 26.3 up, ping via
   TCP proxy OK. Test project deleted. PASS
+- Published 2026-12-18 as `minecraft-server-2`.

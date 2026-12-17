@@ -1,6 +1,6 @@
 # Minecraft Java Server (Paper / Fabric) on Railway
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/TEMPLATE_CODE)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/minecraft-server-2)
 
 A Minecraft Java Edition server on Railway in one click: Paper by default (fast, plugin support), Fabric with one
 variable, your world on a persistent volume, and a public TCP address your friends can join.
