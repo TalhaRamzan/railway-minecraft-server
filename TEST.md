@@ -18,3 +18,7 @@ Template (draft eycvVS):
 - Only input: `EULA` (required, with description). Deploy test with EULA=TRUE: SUCCESS, Paper 26.3 up, ping via
   TCP proxy OK. Test project deleted. PASS
 - Published 2026-12-18 as `minecraft-server-2`.
+- Deep check (2026-12-20, fresh marketplace deploy with EULA=TRUE): "Resolving type given PAPER", Paper 26.3 jar
+  downloaded, RCON on 25575, Done in 43 s; Server List Ping through the TCP proxy (`*.proxy.rlwy.net`) ->
+  "Paper 26.3", 0/10, MOTD "A Minecraft server on Railway". Redeploy: no re-download, world loaded from the volume,
+  Done in 13 s; no errors. Test project deleted. PASS
