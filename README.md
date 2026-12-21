@@ -8,6 +8,9 @@ variable, your world on a persistent volume, and a public TCP address your frien
 > **Unofficial community template.** Not affiliated with Mojang, Microsoft, PaperMC or the
 > [itzg/docker-minecraft-server](https://github.com/itzg/docker-minecraft-server) project.
 
+The Railway notes behind this template (no autopause, use Serverless, connect through the TCP proxy) are also
+in the image's own docs: [Deployment → On Railway](https://docker-minecraft-server.readthedocs.io/en/latest/misc/deployment/#on-railway).
+
 **Image:** `itzg/minecraft-server:2026.12.0` pinned by digest
 `sha256:a24eddcd8030a3d1debf24ab0a569203838481abf77bcf8225c9ee4254b066b1` (Java 25). Default game version: **Paper 26.3**
 (the newest Paper release marked stable). Updated Dec 2026.
