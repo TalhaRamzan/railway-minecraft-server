@@ -22,3 +22,26 @@ Template (draft eycvVS):
   downloaded, RCON on 25575, Done in 43 s; Server List Ping through the TCP proxy (`*.proxy.rlwy.net`) ->
   "Paper 26.3", 0/10, MOTD "A Minecraft server on Railway". Redeploy: no re-download, world loaded from the volume,
   Done in 13 s; no errors. Test project deleted. PASS
+
+## 2026-12-26: health 0% on the publish page, fixed (Trial/Free RAM)
+
+- Symptom: the first real deploy (1 deploy / 1 active) showed health 0%.
+- Cause, reproduced on a fresh marketplace deploy with the service limited to **1 GB** (Railway Trial limit):
+  `MEMORY=2G` + Aikar flags = `-Xms2G -Xmx2G`, the container is OOM-killed, `mc-server-runner ... exitCode -1`
+  in a loop. Hobby (8 GB per service) was fine, so earlier tests on Hobby never saw it.
+- Also tried: 667M heap at 1 GB still OOM-killed (JVM native overhead); 480M OK. At **0.5 GB** (Free plan) Paper 26.3
+  fails at any heap (228M: `OutOfMemoryError: Java heap space`; with Aikar flags the JVM does not even start:
+  `SurvivorRatio (32) must be less than or equal to ...`).
+- Fix (start command, template updated in the composer, live config verified equal to `start-command.txt`):
+  if `MEMORY` is unset, read `/sys/fs/cgroup/memory.max`, heap = 48% (min 200M, max 2048M), Aikar flags only when
+  heap >= 1 GB. Under 900 MB: no crash loop, it prints "Minecraft is NOT started: this service has only N MB of RAM..."
+  every 5 min. Wrong `EULA`: same, prints the EULA message instead of exiting (no crash loop). `EULA` accepts
+  TRUE/YES/Y/1.
+- Results (fresh deploys from `minecraft-server-2`, EULA=TRUE):
+  - 1 GB: heap 457M, Done in 9-28 s; 512 force-loaded chunks via RCON (more than one player at view distance 8),
+    tick ~2 ms, no OOM for 3+ min; diamond block placed, redeploy, block still there. PASS
+  - 0.5 GB: clear "NOT started" message, deployment SUCCESS, no restart loop. PASS (expected: Free plan unsupported)
+  - Hobby (8 GB): heap 2048M + Aikar flags (same as before), Done in 8 s, Server List Ping via TCP proxy
+    "Paper 26.3, 0/10". PASS
+  - EULA=no: message, no crash; EULA=true + MEMORY=3G override: heap 3G, Done in 9 s. PASS
+  - Test projects deleted; only enthusiastic-liberation left.

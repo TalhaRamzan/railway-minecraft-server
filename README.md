@@ -23,6 +23,11 @@ in the image's own docs: [Deployment → On Railway](https://docker-minecraft-se
 3. **Turn on sleeping to save money (recommended):** `Minecraft` service → Settings → Deploy →
    **Serverless** → on. Railway templates cannot switch this on for you.
 
+**Which Railway plan?** Minecraft needs at least **1 GB of RAM**. It runs on the 30-day **Trial** (1 GB per service)
+and on **Hobby**. The **Free** plan allows only 0.5 GB per service, which is not enough for any current Minecraft
+server: the logs then say `Minecraft is NOT started: this service has only ... MB of RAM`. The template sizes Java
+to the RAM your plan gives (about half of it, at most 2 GB), so it does not crash on a small plan.
+
 ## Sleeping (Serverless): pay only while people play
 
 With Serverless on, Railway stops the server after about 10 minutes with nobody connected. The world stays on the
@@ -49,10 +54,10 @@ Defaults live in the start command, so every one of these is optional:
 
 | Variable | Default | What it does |
 |---|---|---|
-| `EULA` | (required) | `TRUE` = you accept the Minecraft EULA |
+| `EULA` | (required) | `TRUE` = you accept the Minecraft EULA (`yes` also works) |
 | `SERVER_TYPE` | `PAPER` | `PAPER`, `FABRIC`, `VANILLA`, `PURPUR`, `FORGE`, `NEOFORGE`, `MODRINTH`... (itzg `TYPE`) |
 | `MC_VERSION` | `26.3` | Game version, e.g. `1.21.11`, `26.2`, `LATEST` |
-| `MEMORY` | `2G` | Java heap |
+| `MEMORY` | automatic: ~48% of the service RAM, max `2G` | Java heap. Set it (e.g. `4G`) to override |
 | `MAX_PLAYERS` | `10` | |
 | `DIFFICULTY` / `MODE` | `normal` / `survival` | |
 | `MOTD` | `A Minecraft server on Railway` | Server list text |
