@@ -45,3 +45,14 @@ Template (draft eycvVS):
     "Paper 26.3, 0/10". PASS
   - EULA=no: message, no crash; EULA=true + MEMORY=3G override: heap 3G, Done in 9 s. PASS
   - Test projects deleted; only enthusiastic-liberation left.
+
+## 2026-12-28: full re-test at 1 GB (Trial)
+
+- Fresh deploy from `minecraft-server-2` with EULA=TRUE, then 1 GB / 2 vCPU + new deployment.
+- Log: "Container RAM limit: 999997440 bytes, Java heap set to 457M", Done in 8.5 s. Server List Ping through the TCP
+  proxy: "Paper 26.3, 0/10". PASS
+- RCON: 256 chunks force-loaded. Generating them in one command froze the main thread for 10 s and Paper's watchdog
+  printed a thread dump ("THIS IS NOT A BUG OR A CRASH"); the server carried on, TPS 19.9-20.0, MSPT ~0.5 ms avg. No
+  OutOfMemory / kill. PASS (the watchdog dump comes from the extreme test command, not normal play)
+- Diamond block placed + save-all, redeploy: block still there ("Test passed"), TPS 20.0. PASS
+- Test project deleted.
