@@ -56,3 +56,13 @@ Template (draft eycvVS):
   OutOfMemory / kill. PASS (the watchdog dump comes from the extreme test command, not normal play)
 - Diamond block placed + save-all, redeploy: block still there ("Test passed"), TPS 20.0. PASS
 - Test project deleted.
+
+## 2027-01-01: update image 2026.12.0 -> 2026.12.2
+
+Template `minecraft-server-2`: image changed in the composer to `itzg/minecraft-server:2026.12.2` (digest-pinned), applied.
+- Fresh deploy from the template with EULA=TRUE, then 1 GB / 2 vCPU + new deployment: SUCCESS.
+- Log: "Container RAM limit: 999997440 bytes, Java heap set to 457M", "Resolving type given PAPER", Done in 14.6 s. PASS
+- Server List Ping through the TCP proxy: "Paper 26.3, 0/10". PASS
+- RCON (temporary proxy): diamond block placed + save-all, new deployment (Done in 11.5 s), block still there
+  ("Test passed"), TPS 20.0. PASS
+- Logs: no OutOfMemory / ERROR / Exception. Test project deleted.

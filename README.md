@@ -11,8 +11,8 @@ variable, your world on a persistent volume, and a public TCP address your frien
 The Railway notes behind this template (no autopause, use Serverless, connect through the TCP proxy) are also
 in the image's own docs: [Deployment → On Railway](https://docker-minecraft-server.readthedocs.io/en/latest/misc/deployment/#on-railway).
 
-**Image:** `itzg/minecraft-server:2026.12.0` pinned by digest
-`sha256:a24eddcd8030a3d1debf24ab0a569203838481abf77bcf8225c9ee4254b066b1` (Java 25). Default game version: **Paper 26.3**
+**Image:** `itzg/minecraft-server:2026.12.2` pinned by digest
+`sha256:1c0beee366897125d47c1de222c2da5f108eaadd371a29a6a6da3fab5718d956` (Java 25). Default game version: **Paper 26.3**
 (the newest Paper release marked stable). Updated Dec 2026.
 
 ## Deploy
